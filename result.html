@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Test Result</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 50px;
+            background: #f7f7f7;
+        }
+        .card {
+            width: 500px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 0 10px gray;
+        }
+        h1 {
+            color: #4CAF50;
+        }
+        .score-box {
+            font-size: 28px;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+        .details {
+            font-size: 22px;
+            margin-top: 20px;
+        }
+        .btn {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 12px 25px;
+            background: #4CAF50;
+            color: white;
+            border-radius: 10px;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1>Test Result</h1>
+
+        <div id="scoreBox" class="score-box"></div>
+
+        <div class="details">
+            <p id="correctBox"></p>
+            <p id="wrongBox"></p>
+            <p id="totalBox"></p>
+        </div>
+    </div>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+
+        const score = parseInt(urlParams.get("score")) || 0;
+        const wrong = parseInt(urlParams.get("wrong")) || 0;
+        const total = parseInt(urlParams.get("total")) || 15;
+
+        document.getElementById("scoreBox").innerText =
+            `Your Score: ${score} / ${total}`;
+
+        document.getElementById("correctBox").innerText =
+            `✔ Correct Answers: ${score}`;
+
+        document.getElementById("wrongBox").innerText =
+            `✖ Wrong Answers: ${wrong}`;
+
+        document.getElementById("totalBox").innerText =
+            `📝 Total Questions: ${total}`;
+    </script>
+
+</body>
+</html>

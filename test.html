@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Online Test</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f2f2f2;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 600px;
+            background: white;
+            margin: 30px auto;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+
+        h2 {
+            margin-bottom: 10px;
+        }
+
+        .option {
+            margin: 10px 0;
+            display: block;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 10px 5px;
+            font-size: 16px;
+            cursor: pointer;
+            border: none;
+            background: dodgerblue;
+            color: white;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background: #0059cc;
+        }
+
+        #timer {
+            font-size: 20px;
+            font-weight: bold;
+            color: red;
+            text-align: right;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div id="timer">Time Left: 15:00</div>
+
+    <h2 id="questionText">Question will appear here</h2>
+
+    <label class="option">
+        <input type="radio" name="options" value="0">
+        <span id="opt1"></span>
+    </label>
+
+    <label class="option">
+        <input type="radio" name="options" value="1">
+        <span id="opt2"></span>
+    </label>
+
+    <label class="option">
+        <input type="radio" name="options" value="2">
+        <span id="opt3"></span>
+    </label>
+
+    <label class="option">
+        <input type="radio" name="options" value="3">
+        <span id="opt4"></span>
+    </label>
+
+    <br>
+
+    <button onclick="prevQuestion()">Previous</button>
+    <button onclick="nextQuestion()">Next</button>
+    <button onclick="submitTest()">Submit</button>
+
+</div>
+
+<script>
+    // ------------------------------
+    // 15 SELECTED QUESTIONS
+    // ------------------------------
+    const questions = [
+        { q: "Which HTML tag is used to define the largest heading?", options: ["<h1>", "<heading>", "<h6>", "<head>"], ans: 0 },
+        { q: "Which property is used to change background color in CSS?", options: ["color", "bgcolor", "background-color", "background"], ans: 2 },
+        { q: "Which HTML element is used for inserting a line break?", options: ["<break>", "<br>", "<lb>", "<line>"], ans: 1 },
+        { q: "In JavaScript, which keyword is used to declare a variable?", options: ["var", "let", "const", "All of the above"], ans: 3 },
+        { q: "What does DOM stand for?", options: ["Document Object Model", "Display Object Management", "Digital Ordinance Model", "Desktop Oriented Mode"], ans: 0 },
+        { q: "Which CSS property controls the text size?", options: ["font-style", "text-size", "font-size", "text-style"], ans: 2 },
+        { q: "Which JavaScript method is used to write HTML output?", options: ["document.write()", "console.log()", "window.write()", "document.output()"], ans: 0 },
+        { q: "Which HTML tag is used to display a numbered list?", options: ["<ul>", "<ol>", "<li>", "<dl>"], ans: 1 },
+        { q: "Which JavaScript method converts string to integer?", options: ["parseInt()", "parseFloat()", "Number()", "String()"], ans: 0 },
+        { q: "Which CSS property is used to change font type?", options: ["font-family", "font-type", "font-style", "text-font"], ans: 0 },
+        { q: "Which JavaScript function displays a popup message?", options: ["alert()", "message()", "popup()", "confirm()"], ans: 0 },
+        { q: "Which HTML tag is used to display an image?", options: ["<image>", "<img>", "<src>", "<pic>"], ans: 1 },
+        { q: "In JavaScript, what does '===' check?", options: ["Equality value only", "Equality value & type", "Inequality", "Assignment"], ans: 1 },
+        { q: "Which CSS property sets the space outside an element?", options: ["padding", "margin", "border", "spacing"], ans: 1 },
+        { q: "Which JavaScript method joins array elements into a string?", options: ["join()", "concat()", "merge()", "toString()"], ans: 0 }
+    ];
+
+    let index = 0;
+    let answers = Array(15).fill(null);
+
+    function showQuestion() {
+        const q = questions[index];
+
+        document.getElementById("questionText").innerText =
+            "Q" + (index + 1) + ". " + q.q;
+
+        document.getElementById("opt1").innerText = q.options[0];
+        document.getElementById("opt2").innerText = q.options[1];
+        document.getElementById("opt3").innerText = q.options[2];
+        document.getElementById("opt4").innerText = q.options[3];
+
+        document.querySelectorAll("input[name='options']").forEach(r => r.checked = false);
+
+        if (answers[index] !== null) {
+            document.querySelector("input[value='" + answers[index] + "']").checked = true;
+        }
+    }
+
+    function nextQuestion() {
+        saveAnswer();
+        if (index < 14) {
+            index++;
+            showQuestion();
+        }
+    }
+
+    function prevQuestion() {
+        saveAnswer();
+        if (index > 0) {
+            index--;
+            showQuestion();
+        }
+    }
+
+    function saveAnswer() {
+        const selected = document.querySelector("input[name='options']:checked");
+        if (selected) {
+            answers[index] = parseInt(selected.value);
+        }
+    }
+
+    function submitTest() {
+        saveAnswer();
+        localStorage.setItem("testAnswers", JSON.stringify(answers));
+        localStorage.setItem("correctAnswers", JSON.stringify(questions.map(q => q.ans)));
+        window.location.href = "result.html";
+    }
+
+    // ------------------------------
+    // TIMER 15 MINUTES
+    // ------------------------------
+    let timeLeft = 15 * 60;
+
+    setInterval(() => {
+        let min = Math.floor(timeLeft / 60);
+        let sec = timeLeft % 60;
+
+        document.getElementById("timer").innerText =
+            `Time Left: ${min}:${sec < 10 ? "0" + sec : sec}`;
+
+        if (timeLeft <= 0) {
+            submitTest(); // Auto submit
+        }
+
+        timeLeft--;
+    }, 1000);
+
+    showQuestion();
+</script>
+
+</body>
+</html>

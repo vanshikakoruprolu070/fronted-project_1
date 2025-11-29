@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Home Page</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #eef2f3;
+            text-align: center;
+            padding-top: 40px;
+        }
+
+        .timer-box {
+            font-size: 28px;
+            font-weight: bold;
+            color: red;
+            margin-bottom: 20px;
+        }
+
+        .box {
+            background: white;
+            width: 400px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px gray;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 15px;
+            font-size: 16px;
+            background: dodgerblue;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0077cc;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- TIMER DISPLAY -->
+    <div class="timer-box">
+        Time Left: <span id="timer">15:00</span>
+    </div>
+
+    <div class="box">
+        <h2>Welcome to Online Test</h2>
+        <p>This online test contains multiple-choice questions. You will get 15 minutes to complete the test. Read each question carefully and choose the correct answer from the given options:</p>
+
+        <button onclick="startTest()">Start Test</button>
+    </div>
+
+    <script>
+        let totalSeconds = 15 * 60; // 15 minutes = 900 seconds
+
+        function updateTimer() {
+            let minutes = Math.floor(totalSeconds / 60);
+            let seconds = totalSeconds % 60;
+
+            if (seconds < 10) seconds = "0" + seconds;
+            if (minutes < 10) minutes = minutes; 
+
+            document.getElementById("timer").innerHTML = minutes + ":" + seconds;
+
+            if (totalSeconds <= 0) {
+                alert("Time is over!");
+                window.location = "result.html"; // Go to result page automatically
+            } else {
+                totalSeconds--;
+            }
+        }
+
+        setInterval(updateTimer, 1000); // Updates timer every second
+
+
+        function startTest() {
+            window.location = "test.html";   // Opens the test page
+        }
+    </script>
+
+</body>
+</html>
